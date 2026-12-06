@@ -3,7 +3,7 @@
 # Make sure script runs itself in sudo
 [ "$(id -u)" == "0" ] || { sudo "$0" "$@"; exit $?; }
 
-source  "lib/environment.sh"
+source "lib/environment.sh"
 source "lib/distro.sh";
 source "lib/prepare.sh";
 source "lib/replacements.sh";
@@ -28,7 +28,6 @@ then
   uninstall "$(snap list | tail --lines +2 | grep 'base')";
   uninstall "$(snap list | tail --lines +2 | grep 'core')";
   uninstall "$(snap list | tail --lines +2 | grep 'snapd')";
-  uninstall "$(snap list | tail --lines +2)";
 fi
 
 sudo apt autoremove --purge snapd
