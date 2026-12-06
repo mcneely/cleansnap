@@ -1,11 +1,11 @@
 
-declare -A apps
-apps=( ["firefox"]="prepareFirefox" )
+declare -A prepare_apps
+prepare_apps=( ["firefox"]="prepareFirefox" )
 
 prepare () {
-  if [ ${apps[$1]+x} ]; then
+  if [ ${prepare_apps[$1]+x} ]; then
     echo "Running $1 prepare script.";
-    ${apps[$1]};
+    ${prepare_apps[$1]};
   fi
 }
 
